@@ -130,7 +130,7 @@ const DATA = (() => {
   // How the voice should say each pair, in the same spelling style as the letter sounds.
   const pairSounds = {
     sh: 'shh', ch: 'chah', th: 'thah', oo: 'ooh', ee: 'ee',
-    ck: 'kah', ng: 'ung', ai: 'ay', ar: 'ar', or: 'or', gg: 'gah',   // "ng" alone has no vowel: voices read it as "en gee"
+    ck: 'kah', ng: 'ung', ai: 'ay', ar: 'ar', or: 'or', gg: 'gah', ll: 'lah', oa: 'oh',   // "ng" alone has no vowel: voices read it as "en gee"
   };
 
   // Easy animal words, for the caterpillar.
@@ -217,6 +217,16 @@ const DATA = (() => {
     'p-o-p-c-or-n 🍿, m-u-sh-r-oo-m 🍄, s-a-n-d-w-i-ch 🥪, d-u-m-p-l-i-ng 🥟'
   );
 
+  // A day at the beach, for Beach Words. The whole word is on the screen there with one letter
+  // taken out, so a word does not have to be perfectly decodable to belong - but the letter that
+  // is missing always makes a sound they have met. "water" is left out (that a says /or/ and the
+  // er is not taught) and so is "swim", because the only honest picture for it is the swimmer
+  // that already belongs to "pool".
+  const beach = chunked(
+    's-u-n ☀️, p-oo-l 🏊, s-a-n-d 🏖️, b-u-ck-e-t 🪣, sh-e-ll 🐚, ' +
+    'c-r-a-b 🦀, f-i-sh 🐟, sh-ar-k 🦈, b-oa-t 🚤, w-e-t 💦'
+  );
+
   const sentences = [
     'a cat on a bed', 'a cat in a box', 'a cat up a tree', 'a dog on a bed',
     'a dog in a bath', 'a fox in a box', 'a frog on a log', 'a frog in a pool',
@@ -231,7 +241,7 @@ const DATA = (() => {
   // Every word that has a picture, looked up by the word itself.
   const pics = {};
   [...cvc, ...cvcc, ...soundPairs.flatMap(g => g.words), ...morePairs.flatMap(g => g.words),
-    ...families.flatMap(f => f.words), ...rhymes.flatMap(r => r.words), ...space, ...zoo, ...fridge]
+    ...families.flatMap(f => f.words), ...rhymes.flatMap(r => r.words), ...space, ...zoo, ...fridge, ...beach]
     .forEach(w => { if (w.e && !pics[w.w]) pics[w.w] = w.e; });
 
   // Words a child already knows how to SAY, grouped the way they think about words rather than
@@ -283,7 +293,7 @@ const DATA = (() => {
 
   return {
     letters, names, sounds, words, rhymes, cvc, cvcc, joins, shortVowels, animals,
-    soundPairs, morePairs, pairSounds, sentences, pics, picSets, space, zoo, fridge,
+    soundPairs, morePairs, pairSounds, sentences, pics, picSets, space, zoo, fridge, beach,
     families, vowelSwaps, days, sets, soundAlikes, lookAlikes,
   };
 })();
