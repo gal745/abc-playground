@@ -1152,6 +1152,8 @@ body:has(.stage-space) .wb-pen.now { background: #fff; }
 .bop-pick.wrong { border-color: var(--bd-red); opacity: .5; }
 .bop-pick.right { border-color: var(--mint); }
 .bop-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: auto; padding-bottom: 4px; }
+.bop-strip.big { margin: auto 0; gap: clamp(4px, 1.5vw, 9px); flex-wrap: nowrap; width: 100%; }
+.bop-strip.big .bop-panel { width: auto; flex: 1 1 0; min-width: 0; max-width: 112px; }
 .bop-panel {
   position: relative; width: clamp(58px, 17.5vw, 94px); background: #fffdf5; border: 3px solid #e4d9b8;
   border-radius: 14px; padding: 3px 2px 2px; text-align: center;

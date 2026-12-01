@@ -156,7 +156,8 @@ App.register({
 
     // the whole silly story, from the beginning
     function readBack() {
-      picks.replaceChildren();
+      picks.remove();
+      strip.classList.add('big');   // nothing else on the screen now: the story takes the middle
       line.replaceChildren(UI.el('span', { class: 'emoji', text: '📖' }));
       const spoken = Sound.say('Here is your story.', 350,
         ...story.flatMap(s => [s.deed.say(s.w.w), 300]), 'The end!');
