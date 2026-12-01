@@ -1097,6 +1097,72 @@ body:has(.stage-space) .wb-pen.now { background: #fff; }
 .st-car:active { transform: translateY(4px); box-shadow: none; }
 .st-car.aboard { background: #f3eafd; border-color: #c6a6f0; opacity: .6; }
 
+/* ---------- how to write a letter: dotted guides, start dots and arrows (js/write.js) ---------- */
+.wg-wrap { display: block; line-height: 0; }
+.wg { display: block; width: 100%; height: auto; overflow: visible; }
+.wg-line { stroke: #bcd7e2; stroke-width: 1.1; }
+.wg-line-dash { stroke-dasharray: 3 3.6; }
+.wg-road { fill: none; stroke: #cfe9f2; stroke-linecap: round; stroke-linejoin: round; }
+.wg-dot { fill: none; stroke: #5aa7c0; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1.2 5.2; }
+.wg-ink { fill: none; stroke: #ff8c1a; stroke-width: 7.4; stroke-linecap: round; stroke-linejoin: round; }
+.wg-tittle { fill: #ff8c1a; opacity: 0; transition: opacity .18s; }
+.wg-tittle.on { opacity: 1; }
+.wg-arrow { fill: #e0322f; }
+.wg-badge circle { fill: #fff; stroke: #43aa8b; stroke-width: 2.2; }
+.wg-num { fill: #2b7a62; font: 700 7.4px var(--font-ui); text-anchor: middle; dominant-baseline: central; }
+.wg-pen { fill: #2b2d42; opacity: 0; }
+.wg-pen.on { opacity: 1; }
+.wg-word { display: flex; justify-content: center; align-items: flex-end; gap: 0; }
+.wg-word .wg-wrap { flex: 0 1 auto; width: 100%; max-width: 120px; }
+.wg-tight .wg-badge circle { stroke-width: 1.8; }
+.wg-tight .wg-line { stroke-width: .9; }
+
+/* ---------- Write It: watch the arrows, then write it with a finger ---------- */
+.stage-writeit { gap: clamp(8px, 2vh, 18px); }
+.wr-box {
+  position: relative; background: #fff; border-radius: 28px; border: 6px solid var(--c);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, .1); line-height: 0;
+}
+.wr-box .wg-wrap, .wr-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wr-canvas { touch-action: none; cursor: crosshair; border-radius: 22px; }
+.wr-tools { display: flex; gap: clamp(10px, 3vw, 20px); align-items: center; }
+.wr-say { font-weight: 700; color: var(--soft-ink); font-size: clamp(.95rem, 3.8vw, 1.15rem); text-align: center; margin: 0; }
+
+/* ---------- Bop the Robot: read the word, and see what Bop does with it ---------- */
+.stage-bop { gap: clamp(6px, 1.6vh, 14px); justify-content: flex-start; padding-top: 4px; }
+.bop-top { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2.5vw, 16px); }
+.bop-face { font-size: clamp(2.6rem, 13vmin, 4.6rem); animation: bob 3.2s ease-in-out infinite; }
+.bop-bubble {
+  position: relative; background: #fff; border: 5px solid var(--c); border-radius: 22px;
+  padding: clamp(6px, 2vw, 12px) clamp(12px, 4vw, 22px); box-shadow: 0 6px 0 rgba(0, 0, 0, .08);
+}
+.bop-bubble::before {
+  content: ''; position: absolute; left: -17px; top: 50%; margin-top: -11px; width: 0; height: 0;
+  border: 11px solid transparent; border-right-color: var(--c);
+}
+.bop-word { display: flex; gap: 1px; }
+.bop-word .letter { font-size: clamp(2rem, 10vmin, 3.4rem); color: var(--ink); }
+.bop-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 3vw, 18px); }
+.bop-pick {
+  background: #fff; border: 5px solid #e6e8f0; border-radius: 24px; cursor: pointer;
+  padding: clamp(6px, 2vw, 12px); box-shadow: 0 6px 0 rgba(0, 0, 0, .08); transition: transform .12s;
+}
+.bop-pick .emoji { font-size: clamp(2.4rem, 12vmin, 4.2rem); display: block; }
+.bop-pick:active { transform: translateY(4px); box-shadow: none; }
+.bop-pick.wrong { border-color: var(--bd-red); opacity: .5; }
+.bop-pick.right { border-color: var(--mint); }
+.bop-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: auto; padding-bottom: 4px; }
+.bop-panel {
+  position: relative; width: clamp(58px, 17.5vw, 94px); background: #fffdf5; border: 3px solid #e4d9b8;
+  border-radius: 14px; padding: 3px 2px 2px; text-align: center;
+}
+.bop-panel .bop-pair { display: flex; align-items: center; justify-content: center; line-height: 1; }
+.bop-panel.side .bop-pair { flex-direction: row; gap: 1px; }      /* beside him */
+.bop-panel.up .bop-pair { flex-direction: column-reverse; }       /* on top of him */
+.bop-panel.down .bop-pair { flex-direction: column; }             /* under him */
+.bop-panel .emoji { font-size: clamp(1.25rem, 5.2vw, 2rem); }
+.bop-cap { display: block; font-family: var(--font-letter); font-weight: 700; font-size: clamp(.68rem, 2.7vw, .95rem); color: var(--soft-ink); }
+
 /* ---------- Trace It ---------- */
 .stage-trace { gap: clamp(10px, 2vh, 20px); }
 .trace-box { background: #fff; border-radius: 28px; border: 6px solid var(--c); box-shadow: 0 10px 0 rgba(0, 0, 0, .1); overflow: hidden; line-height: 0; }
@@ -1622,6 +1688,28 @@ select { flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: 8px 1
 }
 .ty-book-btn:active { transform: translateY(5px); box-shadow: none; }
 .ty-book-btn[disabled] { opacity: .55; }
+
+/* the writing break: how each letter is made, then two words to write on paper */
+.ty-write-card { background: #eef8f3; box-shadow: 0 7px 0 rgba(43, 122, 98, .22); }
+.ty-write-card .ty-no { background: #2b7a62; }
+.ty-write-card .ty-book-btn { background: #2b7a62; }
+.ty-write { gap: 10px; }
+.ty-wr-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 2.4vw, 14px); width: 100%; }
+.ty-wr-tile {
+  background: #fff; border: 4px solid #cfe9f2; border-radius: 20px; cursor: pointer;
+  padding: 6px 6px 4px; width: clamp(92px, 27vw, 140px); box-shadow: 0 5px 0 rgba(0, 0, 0, .07);
+}
+.ty-wr-tile:active { transform: translateY(4px); box-shadow: none; }
+.ty-wr-name { display: block; font-size: clamp(.6rem, 2.5vw, .78rem); font-weight: 700; color: var(--soft-ink); line-height: 1.15; margin-top: 2px; }
+.ty-wr-words { display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center; }
+.ty-wr-word {
+  display: flex; align-items: center; gap: clamp(4px, 2vw, 12px); cursor: pointer;
+  background: #fff; border: 4px solid #e4ecd9; border-radius: 22px; padding: 4px 10px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .07); width: min(100%, 460px);
+}
+.ty-wr-word:active { transform: translateY(4px); box-shadow: none; }
+.ty-wr-pic { font-size: clamp(1.6rem, 7vw, 2.4rem); flex: 0 0 auto; }
+.ty-wr-word .wg-word { flex: 1 1 auto; }
 
 /* the opening card */
 .ty-intro { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }

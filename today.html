@@ -25,7 +25,7 @@
   <div id="bar" class="ty-bar">
     <a class="round-btn small" href="index.html" aria-label="Back to the games"><span class="emoji">🏠</span></a>
     <span class="ty-bar-track"><span id="barFill" class="ty-bar-fill"></span></span>
-    <span id="barCount" class="ty-bar-count">0 of 8</span>
+    <span id="barCount" class="ty-bar-count">0 of 9</span>
   </div>
 
   <main class="days-main today-main" translate="no">
@@ -34,7 +34,7 @@
     <section class="ty-card ty-intro" id="intro">
       <span class="emoji ty-start-pic">📖</span>
       <h2 class="ty-start-h">Reading, all by yourself</h2>
-      <p class="ty-start-p">Up in space: the <b>moon</b>, a <b>star</b>, a <b>rocket</b> and a <b>planet</b> — words you can build yourself. With a <b>real book</b> in the middle.</p>
+      <p class="ty-start-p">Up in space: the <b>moon</b>, a <b>star</b>, a <b>rocket</b> and a <b>planet</b> — words you can build yourself. With a <b>real book</b> and some <b>real writing</b> in the middle.</p>
       <button id="startBtn" class="say-all ty-go"><span class="emoji">▶️</span> Start</button>
       <p class="ty-note">Sound on, please!</p>
     </section>
@@ -55,19 +55,23 @@
       data-how="Put the screen down and get your book."
       data-say="Stop here. It is time for a real book. Put the screen down, get your book, and read it with your teacher. When the book is finished, come back and tap the big button."></section>
 
-    <section class="ty-card" id="part5" data-game="bord" data-game-name="🛏️ b or d?" data-no="5" data-title="A letter is missing"
+    <section class="ty-card ty-break ty-write-card" id="write" data-game="writeit" data-game-name="✍️ Write It" data-no="5" data-nonudge="1" data-title="Now write it, with your teacher"
+      data-how="Pencil and paper. Watch the arrows, then write."
+      data-say="Pencils now. Get your paper and write with your teacher. Tap a letter to see how it is made: start at the green dot, and follow the arrow. Then have a go at the two words."></section>
+
+    <section class="ty-card" id="part5" data-game="bord" data-game-name="🛏️ b or d?" data-no="6" data-title="A letter is missing"
       data-how="One letter is missing. Blue b, or red d?"
       data-say="Welcome back. Now some words to read. One letter is missing from each one. Remember the bed."></section>
 
-    <section class="ty-card" id="read" data-game="readfind" data-game-name="📘 Read and Find" data-no="6" data-title="Three letters, then four"
+    <section class="ty-card" id="read" data-game="readfind" data-game-name="📘 Read and Find" data-no="7" data-title="Three letters, then four"
       data-how="Read the word, then tap the picture it means."
       data-say="No clues this time. Read the word yourself, then tap the picture it means. Tap the word if you want to hear the sounds."></section>
 
-    <section class="ty-card" id="part6" data-game="join" data-game-name="🧲 Join the Sounds" data-no="7" data-title="Long words, bit by bit"
+    <section class="ty-card" id="part6" data-game="join" data-game-name="🧲 Join the Sounds" data-no="8" data-title="Long words, bit by bit"
       data-how="You know the word. Now tap the bits, one at a time."
       data-say="The picture tells you the word. Now tap the bits, one at a time, and say each one."></section>
 
-    <section class="ty-card" id="part7" data-game="grow" data-game-name="🌱 Grow a Sentence" data-no="8" data-title="Grow a sentence"
+    <section class="ty-card" id="part7" data-game="grow" data-game-name="🌱 Grow a Sentence" data-no="9" data-title="Grow a sentence"
       data-how="The pictures tell you the sentence. Tap to make it grow."
       data-say="Last one. The pictures tell you what it says. Read a bit, then tap for more."></section>
 
@@ -86,7 +90,10 @@
       each one in its sounds, find the sound that has fallen out of a word, then <b>build three words from a
       box of letters</b> that holds every sound for all three at once — the same job as the new 🚀 Space Words
       game. <b>Part 4 leaves the screen for a real book</b> read with you (ten minutes or so — the page goes
-      quiet and waits, and the child taps when the book is finished). After it: a quick <b>b or d</b>, words
+      quiet and waits, and the child taps when the book is finished), and <b>part 5 picks up a pencil</b>:
+      each letter shows where the hand starts, which way it goes and where it stops, and then there are two
+      of today's words to write out on paper with you. Both breaks are numbered parts of the lesson, so they
+      count as lesson rather than as a stop. After them: a quick <b>b or d</b>, words
       read whole with a picture to pick, a long word taken a bit at a time, and a sentence that grows. Every
       instruction is spoken as the child reaches it, nothing is typed, and each part ticks itself off. The
       teacher-led worksheets are on the <a href="lesson.html">lesson sheets</a> page.</p>
@@ -98,6 +105,7 @@
   <script src="js/settings.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/write.js"></script>
   <script>
     // Today's Lesson: one sheet, scrolled down, for a child reading on their own. A step on from
     // joining sounds - now whole words are read, then families, then four-sound words, then a
@@ -119,7 +127,7 @@
         return UI.shuffle(from).filter(w => !w.e || (!seen.has(w.e) && seen.add(w.e))).slice(0, n);
       }
 
-      const PARTS = ['part1', 'part2', 'part3', 'book', 'part5', 'read', 'part6', 'part7'];
+      const PARTS = ['part1', 'part2', 'part3', 'book', 'write', 'part5', 'read', 'part6', 'part7'];
       const state = {};     // id -> { done, total, got, finish, announced }
       let wordsRead = 0;
 
@@ -534,6 +542,61 @@
           done));
       }
 
+      // ---------- the second break: a real pencil, with the teacher ----------
+      // Reading and writing teach each other, so the lesson stops a second time and picks up a
+      // pencil. Each letter shows how it is made - a numbered dot where the hand starts, an
+      // arrow where it ends, and a pen that walks the line - and then there are two words from
+      // today's lesson to write out properly on paper. Nothing here is marked by the screen:
+      // the teacher is looking at the paper, and the page only waits.
+      function buildWriting(body, me) {
+        me.total = 1;
+        const words = pick(DATA.space.filter(w => w.w.length <= 4), 2);
+        const seen = [];
+        words.forEach(w => [...w.w].forEach(ch => { if (Write.has(ch) && !seen.includes(ch)) seen.push(ch); }));
+
+        const tiles = seen.slice(0, 5).map(ch => {
+          const guide = Write.guide(ch, { road: 13, dotted: true, arrows: true });
+          const btn = el('button', { class: 'ty-wr-tile', 'aria-label': `how to write ${ch}` },
+            guide.el, el('span', { class: 'ty-wr-name', text: Write.how(ch) }));
+          btn.addEventListener('click', () => {
+            guide.play();
+            say(`${Sound.letterName(ch)}.`, 200, 'It says', { sound: ch }, 300, Write.how(ch));
+          });
+          guide.finish();
+          return btn;
+        });
+
+        const rows = words.map(w => {
+          const guide = Write.word(w.w, { road: 10, dotted: true, arrows: true, numbers: false, tight: true });
+          const btn = el('button', { class: 'ty-wr-word', 'aria-label': `how to write ${w.w}` },
+            el('span', { class: 'emoji ty-wr-pic', text: w.e }), guide.el);
+          btn.addEventListener('click', () => {
+            guide.play();
+            say(`${w.w}.`, 250, ...sounded(w.c, w.w));
+          });
+          guide.clear();   // the words stay as dotted outlines: they are for copying onto paper
+          return btn;
+        });
+
+        const done = el('button', { class: 'ty-book-btn' },
+          el('span', { class: 'emoji', text: '✅' }), el('span', { text: 'We wrote them!' }));
+        done.addEventListener('click', () => {
+          if (done.disabled) return;
+          done.disabled = true;
+          say('Lovely writing!', 300, 'Put the pencil down, and back to the reading.');
+          me.score();
+        });
+
+        body.replaceChildren(el('div', { class: 'ty-book ty-write' },
+          el('span', { class: 'emoji ty-book-pic', text: '✍️' }),
+          el('p', { class: 'ty-book-p' }, 'Pencil and paper, with your teacher.'),
+          el('p', { class: 'ty-book-small' }, 'Tap a letter to watch how it is made.'),
+          el('div', { class: 'ty-wr-row' }, ...tiles),
+          el('p', { class: 'ty-book-small' }, 'Now write these two words on your paper.'),
+          el('div', { class: 'ty-wr-words' }, ...rows),
+          done));
+      }
+
       // ---------- the end ----------
       function finish() {
         if (!$('finish').hidden) return;
@@ -555,6 +618,7 @@
         card('part2', missingChunk);
         card('part3', buildLetterBank);
         card('book', buildBookBreak);
+        card('write', buildWriting);
         card('part5', missingLetter('either'));
         card('read', buildReadWords);
         card('part6', buildChunks);

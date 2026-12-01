@@ -1,6 +1,6 @@
 # ABC Playground
 
-Thirty-five short, talking phonics games for children aged 4–7 who are learning letters and their sounds.
+Thirty-seven short, talking phonics games for children aged 4–7 who are learning letters and their sounds.
 No reading is needed: every instruction is spoken.
 
 | Game | Skill |
@@ -40,6 +40,8 @@ No reading is needed: every instruction is spoken.
 | 📘 Read and Find | Reading a word with nothing said first, then tapping the picture it means |
 | 🖼️ Match the Sentence | Reading a whole sentence and choosing the pictures it tells you about |
 | 🐸 Feed the Frog | Catching flies in the right order to build a sentence: *a cat up a tree* |
+| ✍️ Write It | How a letter is **made**: a numbered dot where the hand starts, an arrow where it ends, and a pen that walks the line — then write it yourself, with the help taken away a level at a time |
+| 🤖 Bop the Robot | A silly story that only happens if the word gets read: Bop holds up a word and says nothing, and whatever is picked goes into a comic strip that is read back at the end |
 
 Every game has **5 levels**, except Feed the Dino (8), Balloon Pop (7), Word Bubbles (6), Join the Sounds (6) and b and d Sort (6). Finishing a level unlocks the next one, and the dots on each game's button show progress.
 
@@ -53,9 +55,13 @@ Every game has **5 levels**, except Feed the Dino (8), Balloon Pop (7), Word Bub
 
 The sound pairs taught are **sh ch th oo ee ck**; **ng ai ar or** come later.
 
-`today.html` is **Today's Lesson**: a short reading lesson a child can work through alone, about fifteen minutes.
-Warm up the sounds, then join two letters, three letters, the pairs **sh ch th oo ee**, and four letters — one word on
-the screen at a time, each sound tapped in turn, then the letters slide together and the word is read out. Every
+`today.html` is **Today's Lesson**: a short reading lesson a child can work through alone, about half an hour, in
+nine parts that tick themselves off. The words come from one place each time — at the moment, space: *moon, star,
+rock, flag*, then *rocket, planet, comet, robot*. Hear each word in its sounds, find the sound that has fallen out,
+build three words from one box of letters. **Part 4 leaves the screen for a real book** read with the teacher, and
+**part 5 picks up a pencil**: every letter shows where the hand starts, which way it goes and where it stops, and
+then two of the day's words are written out on paper. Both breaks are numbered parts of the lesson. After them: b or
+d, whole words read with a picture to pick, a long word a bit at a time, and a sentence that grows. Every
 instruction is spoken, nothing is typed, it moves on by itself, and a few idle seconds bring a nudge. Linked from the
 home screen, and the thing to point a child at on a day when nobody can sit with them.
 
@@ -107,6 +113,8 @@ Put recordings named `a.mp3` … `z.mp3` in `audio/sounds/`. They replace the co
 
 ## Editing words
 
-All words, pictures and rhymes are in `js/data.js`. Every word is one a five- to eight-year-old can picture and has
+All words, pictures and rhymes are in `js/data.js`. How each small letter is formed — the strokes, in the order a
+hand draws them — is in `js/write.js`, which draws the dotted guides, the numbered start dots and the arrows used by
+Write It and by the writing part of Today's Lesson. Every word is one a five- to eight-year-old can picture and has
 probably met already — nothing that would have to be taught before it can be read — and the sentences describe
 something real (*a cat up a tree*, *a dog in a bath*) rather than a rhyme that happens to fit.
