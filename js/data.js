@@ -234,7 +234,11 @@ const DATA = (() => {
     'a man on a bus', 'a kid on a bus', 'a kid in a tent', 'a hat on a man',
     'a cap on a kid', 'a bug on a leg', 'a bug in a web', 'a bug in a mug',
     'a rat in a bin', 'a pen in a bag', 'a pen in a cup', 'a book on a bed',
-    'a book in a bag', 'a chip on a dish', 'a hen on a log', 'a crab in a pool',
+    'a book in a bag', 'a chip on a dish',
+    // the zoo: animals a child can sound out, doing something an animal really does
+    'a hen on a log', 'a hen in a box', 'a crab in a pool', 'a crab on a rock',
+    'a bug on a log', 'a duck on a rock', 'a frog on a rock', 'a bat on a log',
+    'a bee on a log', 'a pig in a pool', 'a fox in a bin', 'a cat in a bag',
     'a nut in a cup', 'a bug on a nut',
     'a flag on the moon', 'a rock on the moon', 'a star and a moon',
   ];

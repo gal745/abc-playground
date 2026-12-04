@@ -1798,7 +1798,11 @@ select { flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: 8px 1
 .ty-pic-word .letter { font-size: clamp(1.3rem, 5.6vw, 2rem); color: var(--ink); }
 .ty-pic-word:active { transform: translateY(3px); }
 .ty-item.right .ty-pic-word { background: transparent; }
-.ty-bd-word, .ty-chunks, .ty-bd-picks { display: flex; align-items: center; gap: 6px; }
+/* A long word has more bits than a phone has room for - mushroom is six and sandwich is seven -
+   so the row wraps onto a second line rather than running off the side of the card. */
+.ty-bd-word, .ty-chunks, .ty-bd-picks {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; max-width: 100%;
+}
 .ty-bd-word .ty-l { font-size: clamp(2rem, 8.5vw, 3rem); }
 .ty-gap {
   width: clamp(42px, 12vw, 62px); height: clamp(52px, 14vw, 76px); border-radius: 12px;
@@ -1826,9 +1830,10 @@ select { flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: 8px 1
 .ty-new-tag { color: #8a6100; font-weight: 700; font-size: clamp(.9rem, 3.6vw, 1.1rem); }
 .ty-ck { color: #b36b00; }
 .ty-chunk {
-  padding: 8px 12px; border-radius: 14px; background: #fff; border: 3px solid #e4e7f2; box-shadow: 0 4px 0 rgba(0, 0, 0, .08);
+  padding: 8px clamp(7px, 2.6vw, 12px); border-radius: 14px; background: #fff; border: 3px solid #e4e7f2;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .08);
 }
-.ty-chunk .ty-l { font-size: clamp(1.7rem, 7vw, 2.5rem); }
+.ty-chunk .ty-l { font-size: clamp(1.5rem, 6.4vw, 2.5rem); }
 .ty-chunk.pair { background: #eef9f7; border-color: #a9ddd6; }
 .ty-chunk.got { background: #e9f8ef; border-color: #7fd3a6; }
 .ty-chunk:active { transform: translateY(4px); box-shadow: none; }
