@@ -1843,16 +1843,16 @@ select { flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: 8px 1
 /* today's b and d sheet */
 .ty-two { display: flex; justify-content: center; gap: clamp(14px, 6vw, 48px); }
 /* the space parts of the lesson */
-.ty-space-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 2.5vw, 16px); }
-.ty-space-card {
+.ty-word-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 2.5vw, 16px); }
+.ty-word-card {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: clamp(8px, 2vh, 14px) clamp(8px, 2.5vw, 16px);
   border-radius: 18px; background: #fff; border: 3px solid #e4e7f2; box-shadow: 0 4px 0 rgba(0, 0, 0, .08);
   min-width: clamp(92px, 26vw, 140px);
 }
-.ty-space-card .emoji { font-size: clamp(2.2rem, 10vmin, 3.4rem); }
-.ty-space-card .letter { font-size: clamp(1.1rem, 4.8vw, 1.7rem); color: var(--ink); }
-.ty-space-card:active { transform: translateY(3px); box-shadow: none; }
-.ty-space-card.got { background: #f3fcf7; border-color: #7fd3a6; }
+.ty-word-card .emoji { font-size: clamp(2.2rem, 10vmin, 3.4rem); }
+.ty-word-card .letter { font-size: clamp(1.1rem, 4.8vw, 1.7rem); color: var(--ink); }
+.ty-word-card:active { transform: translateY(3px); box-shadow: none; }
+.ty-word-card.got { background: #f3fcf7; border-color: #7fd3a6; }
 .ty-l.is-pair { color: #0a7c74; }
 .ty-bd-btn.is-pair { --bc: #0a7c74; }
 .ty-bd-btn.is-pair .ty-l { font-size: clamp(1.4rem, 6vw, 2.1rem); letter-spacing: -1px; }

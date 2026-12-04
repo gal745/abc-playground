@@ -234,7 +234,8 @@ const DATA = (() => {
     'a man on a bus', 'a kid on a bus', 'a kid in a tent', 'a hat on a man',
     'a cap on a kid', 'a bug on a leg', 'a bug in a web', 'a bug in a mug',
     'a rat in a bin', 'a pen in a bag', 'a pen in a cup', 'a book on a bed',
-    'a book in a bag', 'a chip on a dish',
+    'a book in a bag', 'a chip on a dish', 'a hen on a log', 'a crab in a pool',
+    'a nut in a cup', 'a bug on a nut',
     'a flag on the moon', 'a rock on the moon', 'a star and a moon',
   ];
 

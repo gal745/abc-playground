@@ -56,14 +56,15 @@ Every game has **5 levels**, except Feed the Dino (8), Balloon Pop (7), Word Bub
 The sound pairs taught are **sh ch th oo ee ck**; **ng ai ar or** come later.
 
 `today.html` is **Today's Lesson**: a short reading lesson a child can work through alone, about half an hour, in
-nine parts that tick themselves off. The words come from one place each time — at the moment, space: *moon, star,
-rock, flag*, then *rocket, planet, comet, robot*. Hear each word in its sounds, find the sound that has fallen out,
-build three words from one box of letters. **Part 4 leaves the screen for a real book** read with the teacher, and
-**part 5 picks up a pencil**: every letter shows where the hand starts, which way it goes and where it stops, and
-then two of the day's words are written out on paper. Both breaks are numbered parts of the lesson. After them: b or
-d, whole words read with a picture to pick, a long word a bit at a time, and a sentence that grows. Every
-instruction is spoken, nothing is typed, it moves on by itself, and a few idle seconds bring a nudge. Linked from the
-home screen, and the thing to point a child at on a day when nobody can sit with them.
+nine parts that tick themselves off. The words come from one place each time — at the moment, the zoo: *cat, hen,
+frog, crab, duck, fish, sheep, chick, snail, shark*, and then food for feeding time. Hear each name in its sounds,
+find the sound that has fallen out, build three names from one box of letters. **Part 4 leaves the screen for a real
+book** read with the teacher, and **part 5 picks up a pencil**: every letter shows where the hand starts, which way
+it goes and where it stops, and then two of the day's words are written out on paper. Both breaks are numbered parts
+of the lesson. After them: the two letters that make one sound hiding inside a name, names read with nobody saying
+them first and a picture to pick, the long food words a bit at a time, and a sentence that grows. Every instruction
+is spoken, nothing is typed, it moves on by itself, and a few idle seconds bring a nudge. Linked from the home
+screen, and the thing to point a child at on a day when nobody can sit with them.
 
 `lesson.html` is the version to do together: ten interactive worksheets, about an hour in all. Warming up the
 sounds, joining two letters (a + t), joining three (c-a-t), finding the pair hiding in a word, filling a missing pair
