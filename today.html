@@ -32,24 +32,24 @@
     <h1 class="days-title today-title">Today's Lesson</h1>
 
     <section class="ty-card ty-intro" id="intro">
-      <span class="emoji ty-start-pic">📖</span>
+      <span class="emoji ty-start-pic">🕎</span>
       <h2 class="ty-start-h">Reading, all by yourself</h2>
-      <p class="ty-start-p">A day at the zoo: a <b>duck</b>, a <b>frog</b>, a <b>sheep</b>, a <b>shark</b> — and then feeding time. With a <b>real book</b> and some <b>real writing</b> in the middle.</p>
+      <p class="ty-start-p">Happy Hanukkah! The <b>oil</b>, the <b>lamp</b>, a <b>coin</b> to <b>spin</b> for, and a <b>donut</b> — with a brand <b>new sound</b> hiding in two of them. A <b>real book</b> and some <b>real writing</b> in the middle.</p>
       <button id="startBtn" class="say-all ty-go"><span class="emoji">▶️</span> Start</button>
       <p class="ty-note">Sound on, please!</p>
     </section>
 
-    <section class="ty-card" id="zoo1" data-game="zoo" data-game-name="🦁 Fill the Zoo" data-no="1" data-title="Who lives at the zoo?"
-      data-how="Tap each animal to hear the sounds in its name."
-      data-say="Today we are going to the zoo. Tap each animal, and listen to the sounds its name is made of."></section>
+    <section class="ty-card" id="words" data-game="dreidel" data-game-name="🕎 Spin the Dreidel" data-no="1" data-title="Eight nights of words"
+      data-how="Tap each one to hear the sounds in it."
+      data-say="Happy Hanukkah! Here are the words of the festival. Tap each picture, and listen to the sounds its name is made of."></section>
 
-    <section class="ty-card" id="zoo2" data-game="beach" data-game-name="🏖️ Beach Words" data-no="2" data-title="Which sound is missing?"
-      data-how="One sound has fallen out of each animal's name."
-      data-say="One sound has fallen out of each name. Say the word, work out which bit is missing, and tap it."></section>
+    <section class="ty-card" id="gap" data-game="dreidel" data-game-name="🕎 Spin the Dreidel" data-no="2" data-title="Which sound is missing?"
+      data-how="One sound has fallen out of each word."
+      data-say="One sound has fallen out of each word. Say the word, work out which bit is missing, and tap it."></section>
 
-    <section class="ty-card" id="bank" data-game="zoo" data-game-name="🦁 Fill the Zoo" data-no="3" data-title="Build it from the letters"
-      data-how="The box has every letter you need. Build each name."
-      data-say="Here is a box of letters, with every sound you need for all three animals. Build them one sound at a time. Tap a letter you have put down to take it back."></section>
+    <section class="ty-card" id="bank" data-game="dreidel" data-game-name="🕎 Spin the Dreidel" data-no="3" data-title="Build it from the letters"
+      data-how="The box has every letter you need. Build each word."
+      data-say="Here is a box of letters, with every sound you need for all three words. Build them one sound at a time. Tap a letter you have put down to take it back."></section>
 
     <section class="ty-card ty-break" id="book" data-no="4" data-nonudge="1" data-title="Now a real book"
       data-how="Put the screen down and get your book."
@@ -59,17 +59,17 @@
       data-how="Pencil and paper. Watch the arrows, then write."
       data-say="Pencils now. Get your paper and write with your teacher. Tap a letter to see how it is made: start at the green dot, and follow the arrow. Then have a go at the two words."></section>
 
-    <section class="ty-card" id="pairs" data-game="soundtrain" data-game-name="🚂 Sound Train" data-no="6" data-title="Two letters, one sound"
-      data-how="Which two letters are holding hands in this word?"
-      data-say="Welcome back. Hiding in each of these names are two letters that make one sound. Say the word, listen for the sound, and tap the two letters that make it."></section>
+    <section class="ty-card" id="newsound" data-no="6" data-title="A new sound: oi"
+      data-how="Two letters, holding hands, making one sound."
+      data-say="Welcome back. Here is a brand new sound, and it is the Hanukkah one. O and I, side by side, say oy. Oil. Coin. Find the two letters that are holding hands in each word."></section>
 
     <section class="ty-card" id="read" data-game="bop" data-game-name="🤖 Bop the Robot" data-no="7" data-title="Nobody is going to say it"
       data-how="Read the word, then tap the picture it means."
       data-say="No clues this time. Nobody is going to say the word for you. Read it yourself, then tap the picture it means. Tap the word if you want to hear the sounds."></section>
 
-    <section class="ty-card" id="food" data-game="fridge" data-game-name="🧊 Fill the Fridge" data-no="8" data-title="Feeding time: long words"
+    <section class="ty-card" id="food" data-game="fridge" data-game-name="🧊 Fill the Fridge" data-no="8" data-title="On the table: long words"
       data-how="You know the word. Now tap the bits, one at a time."
-      data-say="Feeding time at the zoo, and these are long words. The picture tells you what it says. Now tap the bits, one at a time, and say each one."></section>
+      data-say="Now the food on the table, and these are long words. The picture tells you what it says. Tap the bits, one at a time, and say each one."></section>
 
     <section class="ty-card" id="grow" data-game="grow" data-game-name="🌱 Grow a Sentence" data-no="9" data-title="Grow a sentence"
       data-how="The pictures tell you the sentence. Tap to make it grow."
@@ -127,7 +127,7 @@
         return UI.shuffle(from).filter(w => !w.e || (!seen.has(w.e) && seen.add(w.e))).slice(0, n);
       }
 
-      const PARTS = ['zoo1', 'zoo2', 'bank', 'book', 'write', 'pairs', 'read', 'food', 'grow'];
+      const PARTS = ['words', 'gap', 'bank', 'book', 'write', 'newsound', 'read', 'food', 'grow'];
       const state = {};     // id -> { done, total, got, finish, announced }
       let wordsRead = 0;
 
@@ -184,15 +184,15 @@
 
       // Today's words. The lesson is built out of these two lists and nothing else, so changing
       // the day's subject means changing this line and the words in each part's spoken line.
-      const ZOO = DATA.zoo;
+      const DAY = DATA.hanukkah;
       const FOOD = DATA.fridge;
 
-      // ---------- 1. the animals, in their sounds ----------
+      // ---------- 1. the festival words, in their sounds ----------
       // Nothing to get wrong here: tap a picture, hear the word, then the sounds it is made of,
       // then the word again. The long ones come apart here, before they have to be built or read
       // further down the sheet.
-      function buildZooSounds(body, me) {
-        const words = pick(ZOO, 6);
+      function buildWordSounds(body, me) {
+        const words = pick(DAY, 6);
         me.total = words.length;
         body.replaceChildren(el('div', { class: 'ty-word-row' }, ...words.map(w => {
           const btn = el('button', { class: 'ty-word-card', 'aria-label': `say ${w.w}` },
@@ -212,8 +212,8 @@
       // ---------- 2. one sound has fallen out ----------
       // The word is there with a hole in it, the picture beside it, and three bits to choose from.
       function missingChunk(body, me) {
-        const words = pick(ZOO.filter(w => w.c.length >= 3), 5);
-        const everyBit = [...new Set(ZOO.flatMap(w => w.c))];
+        const words = pick(DAY.filter(w => w.c.length >= 3), 5);
+        const everyBit = [...new Set(DAY.flatMap(w => w.c))];
         me.total = words.length;
 
         body.replaceChildren(...words.map(w => {
@@ -255,7 +255,7 @@
       // The same job as the Fill the Zoo game, in the sheet: one box holds every sound of all three
       // words at once, so finding the one you need is the work. A letter put down can be taken back.
       function buildLetterBank(body, me) {
-        const words = pick(ZOO.filter(w => w.c.length >= 3 && w.c.length <= 5), 3);
+        const words = pick(DAY.filter(w => w.c.length >= 3 && w.c.length <= 5), 3);
         me.total = words.length;
         const rows = el('div', { class: 'ty-bank-rows' });
         const bank = el('div', { class: 'ty-bank' });
@@ -329,20 +329,31 @@
 
         paint();
       }
-      // ---------- 6. two letters that make one sound ----------
-      // The name is on the screen letter by letter, with nothing joined up, and somewhere inside it
-      // two of those letters are holding hands: the sh in fish, the ck in duck, the ai in snail.
+      // ---------- 6. a new sound, and the pairs hiding in today's words ----------
+      // The word is on the screen letter by letter, with nothing joined up, and somewhere inside
+      // it two of those letters are holding hands: the oi in oil, the ng in song, the gg in egg.
       // Finding it is a listening job first - say the word, hear the sound, then look for the two
       // letters that make it - so the word is read out before anything is tapped.
       //
-      // Only names with exactly ONE pair in them are used. sheep has two (sh and ee) and so there
-      // would be two right answers, which is never a fair question.
+      // Today the new one is oi, which is the whole reason this part is here: oil and coin are
+      // the two words the festival is made of, and both of them need it.
+      //
+      // Only words with exactly ONE pair in them are used. A word like sheep has two (sh and ee)
+      // and so there would be two right answers, which is never a fair question.
       function buildPairHunt(body, me) {
-        const TAUGHT = ['sh', 'ch', 'th', 'oo', 'ee', 'ck', 'ng', 'ai', 'ar', 'or'];
+        const TAUGHT = ['sh', 'ch', 'th', 'oo', 'ee', 'ck', 'ng', 'ai', 'ar', 'or', 'oi', 'gg'];
         const onePair = w => w.c.filter(b => b.length > 1).length === 1
           && TAUGHT.includes(w.c.find(b => b.length > 1));
-        const words = pick([...ZOO, ...FOOD].filter(onePair), 4);
+        const pool = [...DAY, ...FOOD].filter(onePair);
+        const oi = pool.filter(w => w.c.includes('oi'));          // the new sound always turns up
+        const words = UI.shuffle([...oi, ...pick(pool.filter(w => !w.c.includes('oi')), 2)]);
         me.total = words.length;
+
+        // the card that introduces it, said again whenever it is tapped
+        const banner = el('button', { class: 'ty-new-sound', 'aria-label': 'the new sound, oi' },
+          el('span', { class: 'letter ty-l', text: UI.showLetter('oi') }),
+          el('span', { class: 'ty-new-tag' }, 'a new sound! o and i together say ', el('b', {}, 'oy')));
+        banner.addEventListener('click', () => say('o. i.', 250, 'Together they say', { sound: 'oi' }, 350, 'oil.', 250, 'coin.'));
 
         body.replaceChildren(...words.map(w => {
           const row = el('div', { class: 'ty-item' });
@@ -381,6 +392,7 @@
           row.append(el('span', { class: 'emoji ty-pic-small', text: w.e }), line, picks);
           return row;
         }));
+        body.prepend(banner);
       }
 
       // ---------- 7. the whole word, read, with nobody saying it ----------
@@ -390,7 +402,7 @@
       // it costs them nothing to ask.
       function buildReadWords(body, me) {
         const seen = new Set();
-        const every = [...ZOO, ...FOOD].filter(w => w.e && !seen.has(w.w) && seen.add(w.w));
+        const every = [...DAY, ...FOOD].filter(w => w.e && !seen.has(w.w) && seen.add(w.w));
         const byLength = n => every.filter(w => w.w.length === n);
         const words = [...pick([...byLength(3), ...byLength(4)], 3), ...pick(every.filter(w => w.w.length >= 5), 3)];
         me.total = words.length;
@@ -484,7 +496,7 @@
       // The pictures are there from the start, so they know what it is about before they read,
       // and it comes in three small steps instead of two big ones.
       function buildGrow(body, me) {
-        const today = new Set([...ZOO, ...FOOD].map(w => w.w));
+        const today = new Set([...DAY, ...FOOD].map(w => w.w));
         const made = UI.shuffle(DATA.sentences).map(s2 => {
           const ws = s2.split(' ');
           return { s: s2, words: ws, pics: ws.filter(x => DATA.pics[x]).map(x => DATA.pics[x]), mine: ws.some(x => today.has(x)) };
@@ -539,7 +551,7 @@
         done.addEventListener('click', () => {
           if (done.disabled) return;
           done.disabled = true;
-          say('Well done. That was lovely reading.', 300, 'Now, back to the zoo.');
+          say('Well done. That was lovely reading.', 300, 'Now, a brand new sound.');
           me.score();
         });
         body.replaceChildren(el('div', { class: 'ty-book' },
@@ -557,7 +569,7 @@
       // the teacher is looking at the paper, and the page only waits.
       function buildWriting(body, me) {
         me.total = 1;
-        const words = pick([...ZOO, ...FOOD].filter(w => w.w.length <= 4), 2);
+        const words = pick([...DAY, ...FOOD].filter(w => w.w.length <= 4), 2);
         const seen = [];
         words.forEach(w => [...w.w].forEach(ch => { if (Write.has(ch) && !seen.includes(ch)) seen.push(ch); }));
 
@@ -621,12 +633,12 @@
       function build() {
         $('finish').hidden = true;
         wordsRead = 0;
-        card('zoo1', buildZooSounds);
-        card('zoo2', missingChunk);
+        card('words', buildWordSounds);
+        card('gap', missingChunk);
         card('bank', buildLetterBank);
         card('book', buildBookBreak);
         card('write', buildWriting);
-        card('pairs', buildPairHunt);
+        card('newsound', buildPairHunt);
         card('read', buildReadWords);
         card('food', buildChunks);
         card('grow', buildGrow);
@@ -694,13 +706,13 @@
 
       $('startBtn').addEventListener('click', () => {
         Sound.unlock();
-        say('Today we are going to the zoo.', 250, 'A duck. A frog. A sheep. A shark.');
+        say('Happy Hanukkah!', 250, 'Oil. A lamp. A coin. A donut.');
         watchParts();
-        setTimeout(() => scrollTo('zoo1'), 600);
+        setTimeout(() => scrollTo('words'), 600);
       });
       $('againBtn').addEventListener('click', () => {
         build();
-        scrollTo('zoo1');
+        scrollTo('words');
         say('New words! Off you go.');
       });
 

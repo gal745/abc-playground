@@ -130,7 +130,7 @@ const DATA = (() => {
   // How the voice should say each pair, in the same spelling style as the letter sounds.
   const pairSounds = {
     sh: 'shh', ch: 'chah', th: 'thah', oo: 'ooh', ee: 'ee',
-    ck: 'kah', ng: 'ung', ai: 'ay', ar: 'ar', or: 'or', gg: 'gah', ll: 'lah', oa: 'oh',   // "ng" alone has no vowel: voices read it as "en gee"
+    ck: 'kah', ng: 'ung', ai: 'ay', ar: 'ar', or: 'or', gg: 'gah', ll: 'lah', oa: 'oh', oi: 'oy',   // "ng" alone has no vowel: voices read it as "en gee"
   };
 
   // Easy animal words, for the caterpillar.
@@ -222,6 +222,18 @@ const DATA = (() => {
   // is missing always makes a sound they have met. "water" is left out (that a says /or/ and the
   // er is not taught) and so is "swim", because the only honest picture for it is the swimmer
   // that already belongs to "pool".
+  // Hanukkah, for the festival lesson and Spin the Dreidel. Every one can be sounded out, and
+  // the two that carry the new sound - oil and coin, the oil in the lamp and the coins to play
+  // for - are the two the festival is made of. Left out on purpose: menorah, dreidel, latke and
+  // sufganiyah (no child reading three-letter words can sound those out), candle (the -le
+  // ending is not taught), and jam, which has no picture of its own: the only honest ones are
+  // the strawberry and the honey pot, and both of those already mean another word.
+  const hanukkah = chunked(
+    'oi-l 🫒, c-oi-n 🪙, l-a-m-p 💡, g-i-f-t 🎁, s-p-i-n 🌀, ' +
+    'p-a-n 🍳, p-o-t 🍲, n-u-t 🥜, e-gg 🥚, d-o-n-u-t 🍩, ' +
+    's-o-ng 🎵, w-i-n 🏆'
+  );
+
   const beach = chunked(
     's-u-n ☀️, p-oo-l 🏊, s-a-n-d 🏖️, b-u-ck-e-t 🪣, sh-e-ll 🐚, ' +
     'c-r-a-b 🦀, f-i-sh 🐟, sh-ar-k 🦈, b-oa-t 🚤, w-e-t 💦'
@@ -240,13 +252,17 @@ const DATA = (() => {
     'a bug on a log', 'a duck on a rock', 'a frog on a rock', 'a bat on a log',
     'a bee on a log', 'a pig in a pool', 'a fox in a bin', 'a cat in a bag',
     'a nut in a cup', 'a bug on a nut',
+    // Hanukkah
+    'a gift in a box', 'a gift in a bag', 'a coin in a cup', 'a coin in a pot',
+    'a nut in a pot', 'oil in a pot', 'a lamp on a box',
     'a flag on the moon', 'a rock on the moon', 'a star and a moon',
   ];
 
   // Every word that has a picture, looked up by the word itself.
   const pics = {};
   [...cvc, ...cvcc, ...soundPairs.flatMap(g => g.words), ...morePairs.flatMap(g => g.words),
-    ...families.flatMap(f => f.words), ...rhymes.flatMap(r => r.words), ...space, ...zoo, ...fridge, ...beach]
+    ...families.flatMap(f => f.words), ...rhymes.flatMap(r => r.words), ...space, ...zoo, ...fridge, ...beach,
+    ...hanukkah]
     .forEach(w => { if (w.e && !pics[w.w]) pics[w.w] = w.e; });
 
   // Words a child already knows how to SAY, grouped the way they think about words rather than
@@ -298,7 +314,7 @@ const DATA = (() => {
 
   return {
     letters, names, sounds, words, rhymes, cvc, cvcc, joins, shortVowels, animals,
-    soundPairs, morePairs, pairSounds, sentences, pics, picSets, space, zoo, fridge, beach,
+    soundPairs, morePairs, pairSounds, sentences, pics, picSets, space, zoo, fridge, beach, hanukkah,
     families, vowelSwaps, days, sets, soundAlikes, lookAlikes,
   };
 })();
