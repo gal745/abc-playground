@@ -57,16 +57,15 @@ Every game has **5 levels**, except Feed the Dino (8), Balloon Pop (7), Word Bub
 The sound pairs taught are **sh ch th oo ee ck**; **ng ai ar or** come later, and **oi** arrives with the
 Hanukkah lesson (*oil*, *coin*). Every pair can be heard on the sound check page.
 
-`today.html` is **Today's Lesson**: a short reading lesson a child can work through alone, about half an hour, in
-nine parts that tick themselves off. The words come from one place each time — at the moment it is **Hanukkah**:
-*oil, coin, lamp, gift, spin, pan, pot, nut, egg, donut, song, win*. Hear each one in its sounds, find the sound that
-has fallen out, build three of them from one box of letters. **Part 4 leaves the screen for a real book** read with
-the teacher, and **part 5 picks up a pencil**: every letter shows where the hand starts, which way it goes and where
-it stops, and then two of the day's words are written out on paper. **Part 6 is a new sound** — **oi**, the one in
-*oil* and *coin* — shown letter by letter until the two that hold hands are found and join into one tile. After it:
-words read with nobody saying them first and a picture to pick, the long words a bit at a time, and a sentence that
-grows. Every instruction is spoken, nothing is typed, it moves on by itself, and a few idle seconds bring a nudge.
-Linked from the home screen, and the thing to point a child at on a day when nobody can sit with them.
+`today.html` is **Today's Lesson**: a reading lesson a child can work through alone, ten parts that tick themselves
+off. The shape changes with the day — at the moment it is the **last lesson**, and a long one, **about an hour**. It
+goes over everything rather than teaching anything new, so the words are every word with a picture the site has
+taught. It **opens with a game** (five minutes of Balloon Pop) and **part 2 is the real book**, read with the
+teacher, while the page waits quietly. Then: **every sound they know** on one wall — the five short vowels and all
+eleven pairs — words **read with nobody saying them first**, the sound that has fallen out of a word, three words
+**built from one box of letters**, **writing on paper** with the teacher, the **longest words** on the site a bit at
+a time, and **whole sentences**. It **finishes with games**, three to choose from. Every instruction is spoken,
+nothing is typed, and the two game breaks and the book wait as long as they are needed. Linked from the home screen.
 
 `lesson.html` is the version to do together: ten interactive worksheets, about an hour in all. Warming up the
 sounds, joining two letters (a + t), joining three (c-a-t), finding the pair hiding in a word, filling a missing pair
