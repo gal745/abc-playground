@@ -82,7 +82,7 @@ Linked from the home screen.
 
 The first screen asks **"Who's playing?"**. Each player has their own stars, levels and letter settings, saved on that device. Tap ➕ to add a player, or tap the player's name at the top of the home screen to switch.
 
-A **personal link** like `https://gal745.github.io/abc-playground/?player=Sam&avatar=🦁` sets up that child on whichever phone or computer opens it. Copy it from the 🔗 button in the Grown-ups corner. Children's names are never stored in this code or on a server.
+A **personal link** like `https://gal745.github.io/abc-playground/?player=Sam&avatar=🦁` sets up that child on whichever phone or computer opens it. If that child has all their levels open, the copied link says so (`&levels=all`) and they arrive with everything open rather than locked again. Copy it from the 🔗 button in the Grown-ups corner. Children's names are never stored in this code or on a server.
 
 ## Playing
 
@@ -104,7 +104,9 @@ Press and hold the ⚙️ button on the home screen for one second. There you ca
 - show letters as lowercase or capitals
 - choose a British, American or Australian accent, the voice and the speed — the panel names the voice that is
   actually speaking and where it is from, and says so plainly when a device has no British or Australian voice installed
-- open all levels at once (handy for older children)
+- open all levels at once (handy for older children) — the same switch is on the home screen as
+  **🔓 Open all levels**, so it takes one tap; it belongs to whoever is playing, so opening everything
+  for one child leaves the others climbing their ladder as before
 - download the printable sheets
 
 Settings and stars are saved on the device being used.
