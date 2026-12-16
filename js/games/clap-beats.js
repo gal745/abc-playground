@@ -72,9 +72,9 @@ App.register({
       const step = () => {
         if (!api.alive) return;
         if (i >= animal.b.length) { api.later(done, 420); return; }
-        word.append(
-          i ? UI.el('span', { class: 'cb-dot', text: '·' }) : null,
-          UI.el('span', { class: 'letter cb-bit pop-in', text: UI.showLetter(animal.b[i]) }));
+        // append() turns a null into the word "null", so only ever hand it real elements
+        if (i) word.append(UI.el('span', { class: 'cb-dot', text: '·' }));
+        word.append(UI.el('span', { class: 'letter cb-bit pop-in', text: UI.showLetter(animal.b[i]) }));
         Sound.sfx('tap');
         i++;
         api.later(step, 520);

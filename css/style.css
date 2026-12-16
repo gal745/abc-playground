@@ -1276,7 +1276,8 @@ body:has(.stage-space) .wb-pen.now { background: #fff; }
 /* ---------- Animal Hide and Seek ---------- */
 .stage-hide { gap: clamp(8px, 2vh, 16px); justify-content: center; }
 .hs-board { display: grid; gap: clamp(6px, 2vw, 12px); grid-template-columns: repeat(3, 1fr); width: min(100%, 520px); }
-.hs-8, .hs-10, .hs-12 { grid-template-columns: repeat(4, 1fr); }
+/* the class counts pairs, not cards: four or more pairs want a wider board */
+.hs-4, .hs-5, .hs-6 { grid-template-columns: repeat(4, 1fr); }
 .hs-card {
   position: relative; aspect-ratio: 1; border: 0; padding: 0; cursor: pointer; background: none;
   border-radius: 18px;
