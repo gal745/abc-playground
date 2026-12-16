@@ -104,9 +104,8 @@ Press and hold the ⚙️ button on the home screen for one second. There you ca
 - show letters as lowercase or capitals
 - choose a British, American or Australian accent, the voice and the speed — the panel names the voice that is
   actually speaking and where it is from, and says so plainly when a device has no British or Australian voice installed
-- open all levels at once (handy for older children) — the same switch is on the home screen as
-  **🔓 Open all levels**, so it takes one tap; it belongs to whoever is playing, so opening everything
-  for one child leaves the others climbing their ladder as before
+- open all levels at once (handy for older children) — it belongs to whoever is playing, so opening
+  everything for one child leaves the others climbing their ladder as before
 - download the printable sheets
 
 Settings and stars are saved on the device being used.

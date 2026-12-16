@@ -122,34 +122,8 @@ const App = (() => {
         ...Array.from({ length: levelsOf(g) }, (_, n) => UI.el('span', { class: `pip${n < done ? ' on' : ''}` }))));
     }));
     renderPlayerChip();
-    renderUnlock();
   }
 
-  // The home screen's own way in to "all levels open", which lives in the Grown-ups corner too.
-  // It belongs to whoever is playing, like their stars and their letters do, so opening
-  // everything for one child leaves the others climbing their ladder as before.
-  function renderUnlock() {
-    const on = !!Settings.get('unlockAll');
-    const btn = $('unlockBtn');
-    if (!btn) return;
-    btn.classList.toggle('on', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    $('unlockPic').textContent = on ? '\u2705' : '\ud83d\udd13';
-    $('unlockTitle').textContent = on ? 'All levels are open' : 'Open all levels';
-    $('unlockNote').textContent = on
-      ? 'tap to go back to one level at a time'
-      : 'any level of any game, for whoever is playing';
-  }
-
-  function toggleUnlock() {
-    if (!Settings.player()) return;
-    const on = !Settings.get('unlockAll');
-    Settings.set('unlockAll', on ? 1 : 0);
-    Sound.sfx(on ? 'correct' : 'tap');
-    Sound.say(on ? 'Every level is open now. Play any one you like.' : 'Back to one level at a time.');
-    renderHome();
-    if (!$('settings').hidden) renderSettings();
-  }
 
   function openLevels(g) {
     Sound.unlock();
@@ -373,7 +347,7 @@ const App = (() => {
 
     segment('accentSeg', 'accent', () => { Settings.set('voice', ''); testVoice(); });
     segment('caseSeg', 'letterCase');
-    segment('unlockSeg', 'unlockAll', () => renderHome());   // the home screen has the same switch on it
+    segment('unlockSeg', 'unlockAll', () => renderHome());   // the locks on the level screen change with it
     segment('rateSeg', 'rate');
     $('settingsStars').textContent = Settings.get('stars');
     fillVoices();
@@ -497,7 +471,6 @@ const App = (() => {
     setupGrownupsButton();
 
     $('playerChip').onclick = () => { Sound.sfx('tap'); Sound.unlock(); showPlayers(true); };
-    $('unlockBtn').onclick = () => { Sound.unlock(); toggleUnlock(); };
     $('homeBtn').onclick = () => { Sound.sfx('tap'); goHome(); };
     $('levelsHome').onclick = () => { Sound.sfx('tap'); goHome(); };
     $('replayBtn').onclick = () => {

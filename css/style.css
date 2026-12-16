@@ -213,22 +213,6 @@ button:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
   box-shadow: 0 6px 0 #06615b; animation: pop-in .5s both;
 }
 .lesson-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #06615b; }
-
-/* "Open all levels", on the home screen as well as in the Grown-ups corner. It belongs to
-   whoever is playing, so one child having everything open leaves the others as they were. */
-.unlock-btn {
-  display: flex; align-items: center; gap: clamp(8px, 2.6vw, 14px); width: min(100%, 420px);
-  margin: 0 auto clamp(10px, 2vh, 18px); padding: clamp(7px, 1.8vw, 11px) clamp(14px, 4vw, 20px);
-  border-radius: 20px; background: #fff; border: 3px solid #cdd3e4; cursor: pointer;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, .08); text-align: left; animation: pop-in .5s both;
-}
-.unlock-btn .emoji { font-size: clamp(1.3rem, 5.2vw, 1.8rem); }
-.unlock-text { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
-.unlock-text b { font-size: clamp(.95rem, 3.9vw, 1.15rem); font-weight: 700; color: var(--ink); }
-.unlock-text span { font-size: clamp(.72rem, 2.9vw, .88rem); color: var(--soft-ink); }
-.unlock-btn:active { transform: translateY(4px); box-shadow: none; }
-.unlock-btn.on { background: #f1fbf5; border-color: #7fd3a6; }
-.unlock-btn.on .unlock-text b { color: #1d7a52; }
 .lesson-btn .emoji { font-size: clamp(1.8rem, 7vw, 2.6rem); }
 .lesson-btn-text { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
 .lesson-btn-text b { font-size: clamp(1.05rem, 4.4vw, 1.4rem); font-weight: 600; }

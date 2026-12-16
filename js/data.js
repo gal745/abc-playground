@@ -275,7 +275,7 @@ const DATA = (() => {
       dog 🐶, duck 🦆, deer 🦌, dolphin 🐬, dinosaur 🦕,
       cat 🐱, pig 🐷, fox 🦊, frog 🐸, fish 🐟, sheep 🐑, snail 🐌, shark 🦈, cow 🐮, lion 🦁,
       tiger 🐯, monkey 🐵, mouse 🐭, owl 🦉, horse 🐴, crab 🦀, hen 🐔, goat 🐐, snake 🐍,
-      elephant 🐘, zebra 🦓, penguin 🐧`),
+      elephant 🐘, zebra 🦓, penguin 🐧, donkey 🫎`),
     food: parse(`banana 🍌, bread 🍞, burger 🍔, butter 🧈, biscuit 🍪, bacon 🥓, broccoli 🥦,
       donut 🍩, dumpling 🥟,
       apple 🍎, avocado 🥑, egg 🥚, cake 🎂, pizza 🍕, milk 🥛, rice 🍚, grapes 🍇, pear 🍐,
@@ -293,6 +293,21 @@ const DATA = (() => {
       sock 🧦, hat 🎩, lamp 💡, clock ⏰, key 🔑, chair 🪑, spoon 🥄, phone 📱, shoe 👟, window 🪟, pen 🖊️, map 🗺️, candle 🕯️, glasses 👓, hammer 🔨,
       ladder 🪜, mirror 🪞, torch 🔦, umbrella ☂️, watch ⌚`),
   };
+
+  // How many beats an animal's name has, for Clap the Beats. Hearing a long word break into
+  // beats is the step before reading one, and this is a listening job: the name is said, never
+  // shown, so animals a child could not possibly sound out yet - elephant, butterfly, penguin -
+  // are exactly the ones worth having. Every picture is the one that animal already has.
+  //
+  // Left out on purpose: lion and owl. Say them slowly and they have two beats, say them at
+  // speed and they have one, and a question with two right answers is not a fair question.
+  const beatList = `dog \u{1F436} 1, cat \u{1F431} 1, pig \u{1F437} 1, fish \u{1F41F} 1, bear \u{1F43B} 1, duck \u{1F986} 1,
+    sheep \u{1F411} 1, frog \u{1F438} 1, crab \u{1F980} 1, snake \u{1F40D} 1, horse \u{1F434} 1, goat \u{1F410} 1,
+    cow \u{1F42E} 1, mouse \u{1F42D} 1, bird \u{1F426} 1, shark \u{1F988} 1, deer \u{1F98C} 1, bee \u{1F41D} 1,
+    rabbit \u{1F430} 2, tiger \u{1F42F} 2, monkey \u{1F435} 2, zebra \u{1F993} 2, penguin \u{1F427} 2,
+    dolphin \u{1F42C} 2, donkey \u{1FACE} 2, snail \u{1F40C} 2,
+    elephant \u{1F418} 3, butterfly \u{1F98B} 3, dinosaur \u{1F995} 3`;
+  const beats = beatList.split(',').map(x => x.trim().split(/\s+/)).map(([w, e, n]) => ({ w, e, n: Number(n) }));
 
   // Letter groups in a common phonics teaching order.
   const sets = [
@@ -315,6 +330,7 @@ const DATA = (() => {
   return {
     letters, names, sounds, words, rhymes, cvc, cvcc, joins, shortVowels, animals,
     soundPairs, morePairs, pairSounds, sentences, pics, picSets, space, zoo, fridge, beach, hanukkah,
+    beats,
     families, vowelSwaps, days, sets, soundAlikes, lookAlikes,
   };
 })();
