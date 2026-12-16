@@ -294,20 +294,24 @@ const DATA = (() => {
       ladder 🪜, mirror 🪞, torch 🔦, umbrella ☂️, watch ⌚`),
   };
 
-  // How many beats an animal's name has, for Clap the Beats. Hearing a long word break into
-  // beats is the step before reading one, and this is a listening job: the name is said, never
-  // shown, so animals a child could not possibly sound out yet - elephant, butterfly, penguin -
-  // are exactly the ones worth having. Every picture is the one that animal already has.
+  // Animal names split into their beats, for Clap the Beats: rab-bit is two claps, el-e-phant
+  // is three. Hearing a long word break into beats is the step before reading one, and this is
+  // a listening job - the name is said, never shown - so animals a child could not possibly
+  // sound out yet are exactly the ones worth having. Every picture is the one that animal
+  // already has elsewhere on the site.
   //
   // Left out on purpose: lion and owl. Say them slowly and they have two beats, say them at
   // speed and they have one, and a question with two right answers is not a fair question.
-  const beatList = `dog \u{1F436} 1, cat \u{1F431} 1, pig \u{1F437} 1, fish \u{1F41F} 1, bear \u{1F43B} 1, duck \u{1F986} 1,
-    sheep \u{1F411} 1, frog \u{1F438} 1, crab \u{1F980} 1, snake \u{1F40D} 1, horse \u{1F434} 1, goat \u{1F410} 1,
-    cow \u{1F42E} 1, mouse \u{1F42D} 1, bird \u{1F426} 1, shark \u{1F988} 1, deer \u{1F98C} 1, bee \u{1F41D} 1,
-    rabbit \u{1F430} 2, tiger \u{1F42F} 2, monkey \u{1F435} 2, zebra \u{1F993} 2, penguin \u{1F427} 2,
-    dolphin \u{1F42C} 2, donkey \u{1FACE} 2, snail \u{1F40C} 2,
-    elephant \u{1F418} 3, butterfly \u{1F98B} 3, dinosaur \u{1F995} 3`;
-  const beats = beatList.split(',').map(x => x.trim().split(/\s+/)).map(([w, e, n]) => ({ w, e, n: Number(n) }));
+  const beats = `dog \u{1F436}, cat \u{1F431}, pig \u{1F437}, fish \u{1F41F}, bear \u{1F43B}, duck \u{1F986},
+    sheep \u{1F411}, frog \u{1F438}, crab \u{1F980}, snake \u{1F40D}, horse \u{1F434}, goat \u{1F410},
+    cow \u{1F42E}, mouse \u{1F42D}, bird \u{1F426}, shark \u{1F988}, deer \u{1F98C}, bee \u{1F41D}, snail \u{1F40C},
+    rab-bit \u{1F430}, ti-ger \u{1F42F}, mon-key \u{1F435}, ze-bra \u{1F993}, pen-guin \u{1F427},
+    dol-phin \u{1F42C}, don-key \u{1FACE}, pan-da \u{1F43C}, par-rot \u{1F99C}, cam-el \u{1F42B},
+    spi-der \u{1F577}\u{FE0F}, tur-tle \u{1F422},
+    el-e-phant \u{1F418}, but-ter-fly \u{1F98B}, di-no-saur \u{1F995}, oc-to-pus \u{1F419},
+    kan-ga-roo \u{1F998}, croc-o-dile \u{1F40A}`
+    .split(',').map(x => x.trim().split(/\s+/))
+    .map(([bits, e]) => ({ w: bits.replace(/-/g, ''), e, b: bits.split('-') }));
 
   // Letter groups in a common phonics teaching order.
   const sets = [

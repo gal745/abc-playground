@@ -1,6 +1,6 @@
 # ABC Playground
 
-Thirty-eight short, talking phonics games for children aged 4–7 who are learning letters and their sounds.
+Forty short, talking phonics games for children aged 4–7 who are learning letters and their sounds.
 No reading is needed: every instruction is spoken.
 
 | Game | Skill |
@@ -43,6 +43,8 @@ No reading is needed: every instruction is spoken.
 | ✍️ Write It | How a letter is **made**: a numbered dot where the hand starts, an arrow where it ends, and a pen that walks the line — then write it yourself, with the help taken away a level at a time |
 | 🤖 Bop the Robot | A silly story that only happens if the word gets read: Bop holds up a word and says nothing, and whatever is picked goes into a comic strip that is read back at the end |
 | 🕎 Spin the Dreidel | Spin, read the word it gives you, light a candle — nun one, hey two, gimel the lot. Eight candles, one for each night |
+| 🙈 Animal Hide and Seek | The animals and their names are hiding under leaves: turn over two, and they only stay up if the word says that animal |
+| 🐾 Clap the Beats | How many claps in the name? dog is one, rab-bit is two, el-e-phant is three — hearing a long word come apart, before having to read one |
 
 Every game has **5 levels**, except Feed the Dino (8), Balloon Pop (7), Word Bubbles (6), Join the Sounds (6) and b and d Sort (6). Finishing a level unlocks the next one, and the dots on each game's button show progress.
 
